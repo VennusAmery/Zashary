@@ -3,6 +3,7 @@ import * as d from './data.js'
 import Navbar from './Navbar.jsx'
 import Ayuda from './Ayuda.jsx'
 import Bienvenida from './Bienvenida.jsx'
+import Contacto from './Contacto.jsx'
 
 const img = n => `${import.meta.env.BASE_URL}img/${n}.webp`
 
@@ -256,11 +257,9 @@ export default function App() {
         <div className="split">
           <div>
             <h1>¿Cuál sendero <em>sigue?</em></h1><hr />
-            <p>Tel: <a href={`tel:+502${d.contacto.tel.replace('-', '')}`}>{d.contacto.tel}</a></p>
-            <p><a href={`mailto:${d.contacto.correo}`}>{d.contacto.correo}</a></p>
-            <button className="btn" onClick={copiar}>Copiar correo</button> <span role="status">{copiado}</span>
+            <Contacto />
             <p>{d.contacto.redes.map(r => <a key={r.url} href={r.url}>{r.nombre} </a>)}</p>
-            <p className="nombre oro">Gracias por mirar</p>
+            <p className="nombre oro">¿Trabajamos juntos?</p>
           </div>
           <img className="silueta" src={img('contacto')} alt="Zashary Girón con un atardecer entre volcanes" />
         </div>

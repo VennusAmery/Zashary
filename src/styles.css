@@ -146,3 +146,137 @@ body{padding-top:var(--barra)}
 .bienvenida-icono{display:block;font-size:3rem;margin-bottom:8px}
 .bienvenida-nota{background:#fff;padding:10px;border-radius:10px;font-weight:500}
 .bienvenida .btn{margin-top:8px;border-radius:999px}
+
+#inicio .silueta{transform:scale(1.25);transform-origin:bottom center}
+
+/* ===== Responsive ===== */
+.split>*,.sobre-top>*,.grid>*{min-width:0}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+
+/* Tablet */
+@media(max-width:1000px){
+  .split,.sobre-top{gap:24px}
+  .tres{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+  .barra-enlaces{gap:14px}
+}
+
+/* Celular */
+@media(max-width:760px){
+  .hoja{padding:24px 20px 80px}
+  .cuerpo{padding:12px 0}
+  h1{font-size:clamp(2rem,10vw,2.8rem);overflow-wrap:break-word}
+  h2{font-size:clamp(1.6rem,8vw,2.2rem)}
+  .split,.sobre-top{grid-template-columns:1fr}
+
+  .barra{padding:0 12px}
+  .barra-enlaces{gap:12px;font-size:.85rem}
+
+  #inicio .silueta{transform:none;max-height:45svh;justify-self:center}
+  .foto-cuadrada{justify-self:center}
+  .pilares{padding:28px 24px}
+  .caminante{display:none}
+
+  .phone{height:480px;max-width:280px}
+  #carrusel .slide{height:360px;padding:20px}
+  .slide strong{font-size:1.6rem}
+  .step{gap:10px;padding:10px 8px}
+  .step b{min-width:70px}
+
+  #comunidad .guia{padding:18px}
+  .avatar{width:42px;height:42px;font-size:1.4rem}
+  .ayuda{left:12px;bottom:12px}
+  .ayuda-boton{width:48px;height:48px}
+}
+
+.contacto-botones{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:24px}
+.contacto-botones button{max-width:100%;padding:12px 22px;border:2px solid var(--y);border-radius:999px;background:none;color:inherit;font-weight:700;overflow-wrap:anywhere}
+.contacto-botones button:hover{background:var(--y);color:var(--k)}
+.modal-contacto{width:min(420px,calc(100vw - 32px));padding:32px 24px;border:0;border-top:10px solid var(--y);border-radius:18px;background:var(--c);color:var(--k);text-align:center}
+.modal-contacto::backdrop{background:#0a3326cc;backdrop-filter:blur(4px)}
+.modal-icono{display:block;font-size:2.8rem}
+.modal-contacto .dato{font-weight:700;overflow-wrap:anywhere}
+.cerrar{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.2rem}
+.opciones{display:grid;gap:10px}
+.opciones>*{padding:12px;border:2px solid var(--g);border-radius:999px;background:#fff;color:var(--g);font-weight:700;text-decoration:none}
+.opciones>:first-child{background:var(--g);color:#fff}
+
+.toast-zona{position:fixed;left:0;right:0;bottom:32px;display:flex;justify-content:center;pointer-events:none}
+.toast{padding:14px 26px;border-radius:999px;background:var(--k);color:#fff;font-weight:700;box-shadow:0 8px 28px #0006;animation:subir .25s ease-out}
+@keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+
+/* Contacto: la foto no se baja en responsive */
+@media(max-width:760px){
+  #contacto .split{grid-template-columns:1.6fr 1fr;gap:12px;align-items:center}
+  #contacto .silueta{align-self:end;justify-self:end;width:100%;max-height:60svh;object-fit:contain;object-position:bottom}
+  #contacto h1{font-size:clamp(1.8rem,6.5vw,2.8rem)}
+  #contacto .nombre{font-size:clamp(1.2rem,4.5vw,2rem)}
+  #contacto .contacto-botones button{padding:10px 14px;font-size:.85rem}
+}
+
+/* Celulares angostos: no caben lado a lado, así que la foto va arriba */
+@media(max-width:500px){
+  #contacto .split{grid-template-columns:1fr}
+  #contacto .silueta{order:-1;justify-self:center;width:auto;max-height:30svh}
+}
+
+/* Portada: la silueta no se baja en responsive */
+@media(max-width:760px){
+  #inicio .split{grid-template-columns:1.5fr 1fr;gap:12px;align-items:center}
+  #inicio .silueta{transform:none;align-self:end;justify-self:end;width:100%;height:auto;max-height:65svh;object-fit:contain;object-position:bottom}
+  #inicio h1{font-size:clamp(1.8rem,6.5vw,3rem)}
+  #inicio .nombre{font-size:clamp(1.3rem,4.5vw,2rem)}
+}
+
+/* Celulares angostos: la silueta va arriba del texto */
+@media(max-width:500px){
+  #inicio .split{grid-template-columns:1fr}
+  #inicio .silueta{order:-1;justify-self:center;width:auto;max-height:30svh}
+}
+
+/* Índice: en responsive, el título de la propuesta va arriba de "Trabajo" */
+@media(max-width:760px){
+  #indice .split>div:last-child{display:flex;flex-direction:column}
+  #indice .split>div:last-child h2{order:-1}
+}
+
+/* Sobre mí: la foto se queda a la par en responsive */
+@media(max-width:760px){
+  #sobre .sobre-top{grid-template-columns:1.5fr 1fr;gap:16px;align-items:center}
+  #sobre .foto-cuadrada{width:100%;max-width:none;justify-self:end}
+  #sobre .sobre-texto p{font-size:1em}
+}
+
+/* Celulares angostos: foto a la par del título y el texto a todo lo ancho */
+@media(max-width:500px){
+  #sobre .sobre-top{grid-template-columns:1fr 130px;gap:0 14px}
+  #sobre .sobre-texto{display:contents}
+  #sobre .sobre-texto h2{grid-column:1;grid-row:1;margin:0}
+  #sobre .foto-cuadrada{grid-column:2;grid-row:1}
+  #sobre .sobre-texto p{grid-column:1 / -1}
+}
+
+/* Ejes: 2 x 2 y compactos en responsive */
+@media(max-width:760px){
+  #propuesta .ejes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #propuesta .ejes button{min-height:0;padding:12px;font-size:.85rem;line-height:1.25}
+  #propuesta .ejes b{font-size:1.1rem;margin-bottom:4px}
+  #propuesta .nota{margin:12px 0;padding:12px 14px}
+}
+
+/* Reel: teléfono a la par en pantallas medianas */
+@media(max-width:760px){
+  #piezas .split{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:center}
+  #piezas .phone{width:100%;height:420px;min-height:0;padding:14px;gap:10px;border-width:6px;border-radius:26px}
+  #piezas .phone p{font-size:1rem}
+  #piezas .phone .btn{padding:10px 6px;font-size:.8rem}
+  #piezas .step{flex-direction:column;gap:2px;font-size:.85rem}
+  #piezas .controles{gap:8px}
+  #piezas .chip{min-width:36px;padding:6px 12px}
+}
+
+/* Celulares angostos: teléfono arriba y más pequeño */
+@media(max-width:500px){
+  #piezas .split{grid-template-columns:1fr}
+  #piezas .phone{order:-1;justify-self:center;width:220px;height:340px}
+}
