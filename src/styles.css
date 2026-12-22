@@ -280,3 +280,28 @@ body{padding-top:var(--barra)}
   #piezas .split{grid-template-columns:1fr}
   #piezas .phone{order:-1;justify-self:center;width:220px;height:340px}
 }
+
+/* Portada en celular: título arriba, datos y silueta a la par */
+@media(max-width:500px){
+  #inicio .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(6,auto);align-content:center;align-items:start;gap:0 10px}
+  #inicio .split>div{display:contents}
+  #inicio .split h1,#inicio .split hr{grid-column:1 / -1}
+  #inicio .split p,#inicio .split .btn{grid-column:1}
+  #inicio .split .btn{justify-self:start}
+  #inicio .silueta{order:0;grid-column:2;grid-row:3 / span 4;align-self:end;justify-self:end;width:100%;height:auto;max-height:45svh}
+}
+
+/* Evita que la página se mueva hacia los lados */
+body{overflow-x:clip}
+
+/* Contacto en celular: foto a la par del título */
+@media(max-width:500px){
+  #contacto .split{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-content:center;align-items:center;gap:0 10px}
+  #contacto .split>div:first-child{display:contents}
+  #contacto .split h1{grid-column:1;grid-row:1;margin:0}
+  #contacto .split hr{grid-column:1;grid-row:2;width:100%}
+  #contacto .silueta{order:0;grid-column:2;grid-row:1 / span 2;width:100%;height:auto;max-height:34svh;justify-self:end;align-self:end}
+  #contacto .contacto-botones,#contacto .split p{grid-column:1 / -1}
+  #contacto .contacto-botones{align-items:stretch;margin-top:12px}
+  #contacto .nombre{text-align:center}
+}
