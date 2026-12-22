@@ -24,7 +24,7 @@ export const reel = [
   [15,25,'El tip','Qué llevar y cómo llegar.'],
   [25,30,'Cierre','“Guárdalo para tu próxima aventura y cuéntanos cuál sigue.”']
 ]
-export const carrusel = ['Portada con tu mejor foto','Cómo llegar','Qué ver','Qué comer','Qué comprar','Cierre: guarda y comparte']
+export const carrusel = ['Portada','Cómo llegar','Qué ver','Qué comer','Qué comprar','Cierre: guarda y comparte']
 export const experiencia = [
   ['C-lebra','Oct 2025 a la fecha','Atención de consultas, interacción con la comunidad y colaboraciones con influencers.'],
   ['Tecniseguros','Feb 2024 a May 2026','Atención de quejas en redes y mensajes, con seguimiento hasta resolver. Analista del Mes.'],

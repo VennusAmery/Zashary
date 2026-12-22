@@ -9,9 +9,9 @@ export default function Bienvenida() {
 
   return (
     <dialog ref={modal} className="bienvenida" aria-labelledby="bienvenida-titulo">
-      <h2 id="bienvenida-titulo">¡Te damos la bienvenida!</h2>
-      <p>Este es el portafolio de <b>Zashary Girón</b>, Community Manager y Mercadólogo, con su propuesta para <b>INGUAT</b>.</p>
-      <p>Aquí verás su perfil, la <b>Ruta Mágica GT</b>, piezas de contenido y cómo gestiona una comunidad.</p>
+      <h2 id="bienvenida-titulo">¡Mucho Gusto!</h2>
+      <p>Este es mi portafolio, me llamo <b>Zashary Girón</b>, soy un Community Manager y Mercadólogo</p>
+      <p>Aquí verás mi perfil, y mi propuesta de trabajo, tales como piezas de contenido y cómo gestiono una comunidad.</p>
       <p className="bienvenida-nota">Toca 💡 abajo a la izquierda si necesitas ayuda.</p>
       <form method="dialog">
         <button className="btn">Empezar el recorrido</button>
